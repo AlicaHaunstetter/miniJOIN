@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Task } from '../../../shared/interfaces/task';
 
 @Component({
   imports: [],
@@ -7,20 +8,25 @@ import { Component } from '@angular/core';
   templateUrl: './task-card.html',
 })
 export class TaskCard {
-  title: string = 'Fortschritt';
-  subtasksDone: number = 1;
-  subtasksTotal: number = 2;
+  task: Task = {
+    id: 1,
+    title: 'Fortschritt',
+    description: 'Mein erster Task',
+    status: 'todo',
+    subtasksDone: 1,
+    subtasksTotal: 2,
+  };
 
   getProgress(): string {
-    const percent = (this.subtasksDone * 100) / this.subtasksTotal;
+    const percent = (this.task.subtasksDone * 100) / this.task.subtasksTotal;
     return percent + '%';
   }
 
   finishSubtask(): void {
-    this.subtasksDone++;
+    this.task.subtasksDone++;
   }
 
   changeTitle(newTitle: string) {
-    this.title = newTitle;
+    this.task.title = newTitle;
   }
 }
