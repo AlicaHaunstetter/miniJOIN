@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, effect, signal } from '@angular/core';
 import { Task } from '../../../shared/interfaces/task';
 
 @Component({
@@ -24,6 +24,10 @@ export class TaskCard {
   }
 
   isPopular = computed(() => this.likes() >= 5);
+
+  logLikes = effect(() => {
+    console.log('Likes:', this.likes());
+  });
 
   getProgress(): string {
     const percent = (this.task.subtasksDone * 100) / this.task.subtasksTotal;
