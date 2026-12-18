@@ -5,3 +5,5 @@
 </button>
 <input #titleInput type="text" placeholder="neuer Titel" value="" />
 <button type="button" (click)="changeTitle(titleInput.value)">Titel ändern</button>
+<button type="button" (click)="addLike()">❤️ {{ likes() }}</button>
+<span>{{ isPopular() ? '🔥 beliebt' : '' }}</span>
