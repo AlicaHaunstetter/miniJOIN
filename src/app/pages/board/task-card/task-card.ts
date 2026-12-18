@@ -15,4 +15,12 @@ export class TaskCard {
     const percent = (this.subtasksDone * 100) / this.subtasksTotal;
     return percent + '%';
   }
+
+  finishSubtask(): void {
+    this.subtasksDone++;
+  }
+
+  changeTitle(newTitle: string) {
+    this.title = newTitle;
+  }
 }

@@ -1,2 +1,7 @@
-<h3>{{ title }}</h3>
+<h3 [class.done]="subtasksDone === subtasksTotal">{{ title }}</h3>
 <p>{{ getProgress() }}</p>
+<button (click)="finishSubtask()" [disabled]="subtasksDone === subtasksTotal">
+  Subtask erledigt
+</button>
+<input #titleInput type="text" placeholder="neuer Titel" value="" />
+<button type="button" (click)="changeTitle(titleInput.value)">Titel ändern</button>
