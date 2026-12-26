@@ -1,6 +1,6 @@
 <h2>Board</h2>
 <ul>
-  @for (task of tasks; track task.id) {
+  @for (task of tasks(); track task.id) {
     <li>{{ task.title }}</li>
   } @empty {
     <li>Keine Tasks</li>
