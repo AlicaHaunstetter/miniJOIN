@@ -1,5 +1,6 @@
-import { Component, computed, effect, signal } from '@angular/core';
+import { Component, computed, effect, signal, inject } from '@angular/core';
 import { Task } from '../../../shared/interfaces/task';
+import { TaskService } from '../../../shared/services/task-service';
 
 @Component({
   imports: [],
@@ -8,6 +9,9 @@ import { Task } from '../../../shared/interfaces/task';
   templateUrl: './task-card.html',
 })
 export class TaskCard {
+  taskService = inject(TaskService);
+  tasks = this.taskService.tasks;
+
   task: Task = {
     id: 1,
     title: 'Fortschritt',

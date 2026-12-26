@@ -29,4 +29,8 @@ export class TaskService {
       subtasksTotal: 2,
     },
   ]);
+
+  addTask(task: Task) {
+    this.tasks.update((alt) => [...alt, task]);
+  }
 }

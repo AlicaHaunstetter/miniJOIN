@@ -6,3 +6,19 @@
     <li>Keine Tasks</li>
   }
 </ul>
+
+<button
+  type="button"
+  (click)="
+    taskService.addTask({
+      id: 4,
+      title: 'Neu',
+      description: '',
+      status: 'todo',
+      subtasksDone: 0,
+      subtasksTotal: 1,
+    })
+  "
+>
+  Task hinzufügen
+</button>
